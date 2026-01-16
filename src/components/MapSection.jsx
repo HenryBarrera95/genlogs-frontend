@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import { DirectionsRenderer, GoogleMap } from '@react-google-maps/api'
-import { MAP_CENTER, MAP_OPTIONS, MAP_ZOOM } from '../config/maps'
+import { MAP_CENTER, MAP_OPTIONS, MAP_ZOOM, ROUTE_COLORS } from '../config/maps'
 
 function MapSection({ isLoaded, directions }) {
   return (
@@ -14,7 +14,17 @@ function MapSection({ isLoaded, directions }) {
             mapContainerClassName="map"
             options={MAP_OPTIONS}
           >
-            {directions ? <DirectionsRenderer directions={directions} /> : null}
+            {directions?.routes?.slice(0, 3).map((_, index) => (
+              <DirectionsRenderer
+                // Google returns best routes first; render up to 3
+                key={`route-${index}`}
+                directions={directions}
+                options={{
+                  routeIndex: index,
+                  polylineOptions: { strokeColor: ROUTE_COLORS[index] },
+                }}
+              />
+            ))}
           </GoogleMap>
         )}
         {!isLoaded && (
