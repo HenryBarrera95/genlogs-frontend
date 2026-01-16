@@ -2,6 +2,12 @@ import { jest } from '@jest/globals'
 import { fetchCarriers } from './carriers'
 
 describe('fetchCarriers', () => {
+  const originalFetch = global.fetch
+
+  afterEach(() => {
+    global.fetch = originalFetch
+  })
+
   it('returns carriers from backend response', async () => {
     const mockCarriers = [{ name: 'Carrier A', trucksPerDay: 3 }]
     const fetchMock = jest.fn().mockResolvedValue({

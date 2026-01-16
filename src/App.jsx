@@ -9,7 +9,7 @@ import usePlacesAutocomplete from './hooks/usePlacesAutocomplete'
 import { GOOGLE_MAPS_LIBRARIES } from './config/maps'
 import './App.css'
 
-const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_API_KEY
+const GOOGLE_MAPS_API_KEY = import.meta.env?.VITE_GOOGLE_API_KEY
 
 function App() {
   const [fromValue, setFromValue] = useState('')
