@@ -54,7 +54,10 @@ function App() {
 
   return (
     <div className="app">
-      <h1>Route portal</h1>
+      <header className="app-header">
+        <img src="/carriers.svg" alt="carrierPath" className="app-logo" />
+        <h1>Route portal</h1>
+      </header>
 
       <SearchForm
         isLoaded={isLoaded}
