@@ -1,4 +1,6 @@
+import { memo } from 'react'
 import { DirectionsRenderer, GoogleMap } from '@react-google-maps/api'
+import { MAP_CENTER, MAP_OPTIONS, MAP_ZOOM } from '../config/maps'
 
 function MapSection({ isLoaded, directions }) {
   return (
@@ -7,10 +9,10 @@ function MapSection({ isLoaded, directions }) {
       <div className="map-wrapper">
         {isLoaded && (
           <GoogleMap
-            center={{ lat: 20, lng: 0 }}
-            zoom={2}
+            center={MAP_CENTER}
+            zoom={MAP_ZOOM}
             mapContainerClassName="map"
-            options={{ mapTypeControl: false, streetViewControl: false }}
+            options={MAP_OPTIONS}
           >
             {directions ? <DirectionsRenderer directions={directions} /> : null}
           </GoogleMap>
@@ -25,4 +27,4 @@ function MapSection({ isLoaded, directions }) {
   )
 }
 
-export default MapSection
+export default memo(MapSection)

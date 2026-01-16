@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import './App.css'
 import { useJsApiLoader } from '@react-google-maps/api'
 import SearchForm from './components/SearchForm'
 import MapSection from './components/MapSection'
@@ -7,9 +6,10 @@ import CarriersList from './components/CarriersList'
 import useCarriers from './hooks/useCarriers'
 import useDirections from './hooks/useDirections'
 import usePlacesAutocomplete from './hooks/usePlacesAutocomplete'
+import { GOOGLE_MAPS_LIBRARIES } from './config/maps'
+import './App.css'
 
 const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_API_KEY
-const GOOGLE_MAPS_LIBRARIES = ['places']
 
 function App() {
   const [fromValue, setFromValue] = useState('')
@@ -42,12 +42,12 @@ function App() {
       return
     }
 
-    const ok = await loadCarriers({
+    const carriersLoaded = await loadCarriers({
       from: fromValue.trim(),
       to: toValue.trim(),
     })
 
-    if (ok && isLoaded) {
+    if (carriersLoaded && isLoaded) {
       calculateDirections(fromValue.trim(), toValue.trim())
     }
   }

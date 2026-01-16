@@ -23,6 +23,6 @@ describe('fetchCarriers', () => {
 
     await expect(
       fetchCarriers({ from: 'X', to: 'Y' })
-    ).rejects.toThrow('Backend error')
+    ).rejects.toThrow('Backend request failed')
   })
 })
